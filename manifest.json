@@ -1,0 +1,9 @@
+{
+  "name": "Kairos Vendas IA",
+  "short_name": "Kairos IA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#102a43",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
