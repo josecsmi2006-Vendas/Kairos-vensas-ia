@@ -1,1 +1,185 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Kairos Criativos IA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1120;color:#f8fafc;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#111c30;border-bottom:1px solid #243247}
+.logo{font-size:27px;font-weight:900;color:#34d399;letter-spacing:2px}
+.sub{color:#9ca3af;font-size:13px;margin-top:5px}
+main{max-width:800px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#064e3b,#172554);padding:22px;border-radius:20px;margin-bottom:18px}
+.hero h1{font-size:24px;margin:0 0 10px}
+.hero p{color:#d1fae5;line-height:1.5}
+.card{background:#131e31;border:1px solid #26354d;border-radius:18px;padding:17px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 15px}
+label{display:block;font-size:13px;color:#cbd5e1;margin:12px 0 7px}
+input,textarea,select{width:100%;padding:13px;border-radius:11px;border:1px solid #334155;background:#0b1120;color:white;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:12px;padding:14px;background:#10b981;color:#052e25;font-weight:800;font-size:15px;width:100%;cursor:pointer;margin-top:12px}
+button.secondary{background:#26354d;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#1b2940;border:1px solid #34445d;border-radius:15px;padding:16px}
+.tile .emoji{font-size:26px}
+.tile h3{font-size:15px;margin:10px 0 5px}
+.tile p{font-size:12px;color:#94a3b8;margin:0}
+.output{white-space:pre-wrap;line-height:1.65;font-size:14px;color:#e2e8f0}
+small{color:#94a3b8}
+footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
+#preview{width:100%;max-height:350px;border-radius:12px;margin-top:10px;display:none}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KAIROS</div>
+<div class="sub">CRIATIVOS IA · CENTRAL DE VÍDEOS DE VENDAS</div>
+</header>
+
+<main>
+<div class="hero">
+<h1>Transforme produtos em criativos.</h1>
+<p>Crie ideias, roteiros e anúncios para redes sociais. Sua central de criação de conteúdo de vendas.</p>
+</div>
+
+<div class="card">
+<h2>🎬 Novo criativo</h2>
+<label>Nome do produto</label>
+<input id="produto" placeholder="Ex: Kit de organização">
+
+<label>O que o produto faz?</label>
+<textarea id="descricao" placeholder="Descreva o produto, seus benefícios e para quem ele serve."></textarea>
+
+<label>Público</label>
+<input id="publico" placeholder="Ex: Pessoas que querem organizar a casa">
+
+<label>Estilo do anúncio</label>
+<select id="estilo">
+<option value="viral">Viral / prender atenção</option>
+<option value="emocional">Emocional</option>
+<option value="direto">Direto para vendas</option>
+<option value="profissional">Profissional</option>
+</select>
+
+<label>Formato</label>
+<select id="duracao">
+<option value="15">15 segundos</option>
+<option value="30" selected>30 segundos</option>
+<option value="60">60 segundos</option>
+</select>
+
+<button onclick="gerar()">✨ GERAR ROTEIRO</button>
+</div>
+
+<div class="grid">
+<div class="tile">
+<div class="emoji">🧠</div>
+<h3>Roteiros</h3>
+<p>Gancho, cenas e CTA</p>
+</div>
+<div class="tile">
+<div class="emoji">📱</div>
+<h3>Reels & Shorts</h3>
+<p>Conteúdo vertical</p>
+</div>
+<div class="tile">
+<div class="emoji">🖼️</div>
+<h3>Criativos</h3>
+<p>Ideias para anúncios</p>
+</div>
+<div class="tile">
+<div class="emoji">✍️</div>
+<h3>Copy de vendas</h3>
+<p>Texto e chamadas</p>
+</div>
+</div>
+
+<div class="card" id="resultado" style="display:none">
+<h2>📄 Seu roteiro</h2>
+<div class="output" id="texto"></div>
+<button onclick="copiar()">📋 COPIAR ROTEIRO</button>
+</div>
+
+<div class="card">
+<h2>🎞️ Seus materiais</h2>
+<label>Selecione uma foto ou vídeo do seu celular</label>
+<input type="file" id="arquivo" accept="image/*,video/*">
+<video id="preview" controls></video>
+<small>Pré-visualização local. O arquivo não será enviado a um servidor.</small>
+</div>
+
+<div class="card">
+<h2>🚀 Próximas ferramentas</h2>
+<p>🎙️ Narração por IA</p>
+<p>📝 Legendas automáticas</p>
+<p>✂️ Editor de cenas</p>
+<p>🎵 Música</p>
+<p>📤 Exportação de vídeo</p>
+<small>Estas funções serão desenvolvidas nas próximas etapas.</small>
+</div>
+</main>
+
+<footer>KAIROS CRIATIVOS IA · VERSÃO 0.1</footer>
+
+<script>
+function gerar(){
+const p=document.getElementById('produto').value.trim();
+const d=document.getElementById('descricao').value.trim();
+const pub=document.getElementById('publico').value.trim();
+const est=document.getElementById('estilo').value;
+const dur=document.getElementById('duracao').value;
+if(!p||!d){
+alert('Preencha o nome e a descrição do produto.');
+return;
+}
+let gancho='';
+if(est==='viral')gancho='Você ainda não conhece essa solução? Veja isso antes de continuar.';
+if(est==='emocional')gancho='Imagine como seria ter mais facilidade no seu dia a dia.';
+if(est==='direto')gancho='Se você procura uma solução prática, preste atenção.';
+if(est==='profissional')gancho='Conheça uma solução que pode facilitar sua rotina.';
+let roteiro=
+'KAIROS CRIATIVOS IA\\n\\n'+
+'PRODUTO: '+p+'\\n'+
+'PÚBLICO: '+(pub||'Público interessado')+'\\n'+
+'DURAÇÃO: '+dur+' segundos\\n\\n'+
+'🎯 CENA 1 — GANCHO\\n'+
+gancho+'\\n\\n'+
+'🎥 CENA 2 — APRESENTAÇÃO\\n'+
+'Apresente '+p+' em imagens, mostrando o produto em uso.\\n\\n'+
+'💡 CENA 3 — BENEFÍCIO\\n'+
+d+'\\n\\n'+
+'🔥 CENA 4 — CHAMADA PARA AÇÃO\\n'+
+'Quer saber mais? Clique no link e confira os detalhes.\\n\\n'+
+'📝 LEGENDA SUGERIDA\\n'+
+'Conheça '+p+'. Descubra os detalhes e veja se essa solução combina com você. Acesse o link e saiba mais!\\n\\n'+
+'#oferta #dicas #descubra #comprasonline\\n\\n'+
+'⚠️ Roteiro inicial demonstrativo. Personalize e valide as informações antes de publicar.';
+document.getElementById('texto').textContent=roteiro;
+document.getElementById('resultado').style.display='block';
+document.getElementById('resultado').scrollIntoView({behavior:'smooth'});
+}
+function copiar(){
+const t=document.getElementById('texto').textContent;
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(t).then(()=>alert('Roteiro copiado!')).catch(()=>alert('Selecione e copie o texto manualmente.'));
+}else{
+alert('Selecione e copie o texto manualmente.');
+}
+}
+document.getElementById('arquivo').addEventListener('change',function(){
+const f=this.files[0];
+if(!f)return;
+const v=document.getElementById('preview');
+v.src=URL.createObjectURL(f);
+v.style.display='block';
+v.load();
+});
+</script>
+</body>
+</html>
+
